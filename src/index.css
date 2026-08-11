@@ -1859,6 +1859,31 @@ body.has-viewport-texture {
   cursor: progress;
 }
 
+/* Always-visible direct email fallback under the form */
+.contact-direct-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(0, 0, 0, 0.15);
+  font-family: var(--font-primary);
+  font-size: 12px;
+  color: #71717A;
+}
+
+.contact-direct-note a {
+  color: var(--color-primary);
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+
+.contact-direct-note a:hover {
+  opacity: 0.75;
+}
+
 /* ========================================
    RESPONSIVE SYSTEM
    ≥1441px: capped 1440 canvas (unchanged)

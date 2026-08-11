@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, CheckCircle, AlertTriangle } from 'lucide-react';
+import { X, CheckCircle, AlertTriangle, Mail } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import useModalBehavior from '../utils/useModalBehavior';
 
@@ -142,6 +142,14 @@ export default function ContactModal({ isOpen, onClose }) {
                   <span className="btn-corner-bracket bottom-left" />
                   <span className="btn-corner-bracket bottom-right" />
                 </button>
+
+                <p className="contact-direct-note">
+                  <Mail size={13} />
+                  <span>
+                    or email me directly at{' '}
+                    <a href={`mailto:${FALLBACK_EMAIL}`}>{FALLBACK_EMAIL}</a>
+                  </span>
+                </p>
               </form>
             </div>
           )}
