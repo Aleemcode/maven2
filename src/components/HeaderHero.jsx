@@ -1,6 +1,9 @@
-import React, { useRef } from 'react';
+import React, { useRef, Suspense, lazy } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import HeaderShaderCanvas from './HeaderShaderCanvas';
+
+// three.js + R3F is ~150KB gzip for a 123px decorative banner — keep it
+// out of the initial bundle and fade it in behind a flat fallback.
+const HeaderShaderCanvas = lazy(() => import('./HeaderShaderCanvas'));
 
 export default function HeaderHero({ activeColor }) {
   const containerRef = useRef(null);
@@ -45,8 +48,10 @@ export default function HeaderHero({ activeColor }) {
       onMouseLeave={handleMouseLeave}
       style={{ perspective: 1000 }}
     >
-      {/* High-Density Particle Physics WebGL Embers Canvas */}
-      <HeaderShaderCanvas activeColor={activeColor} />
+      {/* High-Density Particle Physics WebGL Embers Canvas (code-split) */}
+      <Suspense fallback={<div className="shader-fallback" />}>
+        <HeaderShaderCanvas activeColor={activeColor} />
+      </Suspense>
 
       {/* Infinite Horizontal Ticker Wrapper with Mouse Spring Parallax */}
       <motion.div

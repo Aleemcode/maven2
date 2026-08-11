@@ -621,6 +621,13 @@ body.has-viewport-texture {
   align-items: center;
 }
 
+/* Flat stand-in shown while the WebGL shader chunk loads */
+.shader-fallback {
+  position: absolute;
+  inset: 0;
+  background: var(--color-primary-subtle, #FAFAFA);
+}
+
 /* Dot pattern texture overlay (dense stipple dot matrix) */
 .top-shader-banner::before {
   content: '';
@@ -2229,106 +2236,6 @@ body.has-viewport-texture {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-}
-
-/* LinkedIn Share Card Component Styles */
-.linkedin-card-container {
-  position: relative;
-  width: 100%;
-  max-width: 680px;
-  background: #0D0E15;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  padding: 36px 40px;
-  border-radius: 12px;
-  color: #FFFFFF;
-  margin: 32px 0;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
-}
-
-.linkedin-badge-tag {
-  display: inline-flex;
-  padding: 4px 12px;
-  border-radius: 14px;
-  background: var(--color-primary-subtle, rgba(59, 130, 246, 0.15));
-  border: 1px solid var(--color-primary);
-  color: var(--color-primary);
-  font-family: 'Geist Mono', monospace, sans-serif;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  margin-bottom: 12px;
-}
-
-.linkedin-title {
-  font-family: var(--font-primary);
-  font-size: 32px;
-  font-weight: 700;
-  margin-bottom: 4px;
-}
-
-.linkedin-subtitle {
-  font-family: 'Geist Mono', monospace, sans-serif;
-  font-size: 13px;
-  color: #A1A1AA;
-  margin-bottom: 24px;
-}
-
-.linkedin-score-badge {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 16px 24px;
-  border-radius: 10px;
-  margin-bottom: 28px;
-}
-
-.score-number {
-  font-family: var(--font-primary);
-  font-size: 44px;
-  font-weight: 800;
-  color: var(--color-primary);
-}
-
-.score-denom {
-  font-size: 20px;
-  color: #71717A;
-}
-
-.score-level {
-  margin-left: auto;
-  font-family: 'Geist Mono', monospace, sans-serif;
-  font-size: 13px;
-  color: #E4E4E7;
-}
-
-.linkedin-metrics-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-}
-
-.metric-header {
-  display: flex;
-  justify-content: space-between;
-  font-size: 13px;
-  margin-bottom: 8px;
-  color: #D4D4D8;
-}
-
-.metric-bar-bg {
-  width: 100%;
-  height: 6px;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 3px;
-  overflow: hidden;
-}
-
-.metric-bar-fill {
-  height: 100%;
-  background: var(--color-primary);
-  border-radius: 3px;
 }
 
 /* Sidebar Quick Action Buttons (Career Journey & Recruiter Perks) */

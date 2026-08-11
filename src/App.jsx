@@ -1,19 +1,22 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { Palette } from 'lucide-react';
 import { MotionConfig } from 'framer-motion';
 import Sidebar from './components/Sidebar';
 import HeaderHero from './components/HeaderHero';
 import TabBar from './components/TabBar';
 import ProjectCard from './components/ProjectCard';
-import CaseStudyModal from './components/CaseStudyModal';
-import ContactModal from './components/ContactModal';
 import PixelMatrixPattern from './components/PixelMatrixPattern';
-import TasteCraftPanel from './components/TasteCraftPanel';
 import StackedExecutiveText from './components/StackedExecutiveText';
-import CareerJourneyModal from './components/CareerJourneyModal';
-import RecruiterPerksModal from './components/RecruiterPerksModal';
-import CommandPalette from './components/CommandPalette';
 import { portfolioProjects } from './data/portfolioData';
+
+// Overlays are never needed on first paint — split them out of the
+// initial bundle so the page renders sooner.
+const CaseStudyModal = lazy(() => import('./components/CaseStudyModal'));
+const ContactModal = lazy(() => import('./components/ContactModal'));
+const TasteCraftPanel = lazy(() => import('./components/TasteCraftPanel'));
+const CareerJourneyModal = lazy(() => import('./components/CareerJourneyModal'));
+const RecruiterPerksModal = lazy(() => import('./components/RecruiterPerksModal'));
+const CommandPalette = lazy(() => import('./components/CommandPalette'));
 
 // Radix Color System Scale Tokens (Hue-Matched Neutrals & Accents)
 export const RADIX_COLOR_SCALES = {
@@ -200,50 +203,62 @@ export default function App() {
         </main>
       </div>
 
-      {/* Taste Crafting Studio Panel */}
-      <TasteCraftPanel
-        isOpen={isTastePanelOpen}
-        onClose={() => setIsTastePanelOpen(false)}
-        activeColor={activeColor}
-        onColorChange={setActiveColor}
-        patternVariant={vectorVariant}
-        onPatternChange={setVectorVariant}
-      />
+      {/* Overlays — all code-split; each renders null until opened */}
+      <Suspense fallback={null}>
+        {isTastePanelOpen && (
+          <TasteCraftPanel
+            isOpen={isTastePanelOpen}
+            onClose={() => setIsTastePanelOpen(false)}
+            activeColor={activeColor}
+            onColorChange={setActiveColor}
+            patternVariant={vectorVariant}
+            onPatternChange={setVectorVariant}
+          />
+        )}
 
-      {/* Case Study Slide-over Drawer Modal */}
-      <CaseStudyModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-      />
+        {selectedProject && (
+          <CaseStudyModal
+            project={selectedProject}
+            onClose={() => setSelectedProject(null)}
+          />
+        )}
 
-      {/* Contact Form Modal */}
-      <ContactModal
-        isOpen={isContactOpen}
-        onClose={() => setIsContactOpen(false)}
-      />
+        {isContactOpen && (
+          <ContactModal
+            isOpen={isContactOpen}
+            onClose={() => setIsContactOpen(false)}
+          />
+        )}
 
-      {/* Career Evolution Timeline Modal */}
-      <CareerJourneyModal
-        isOpen={isCareerOpen}
-        onClose={() => setIsCareerOpen(false)}
-      />
+        {isCareerOpen && (
+          <CareerJourneyModal
+            isOpen={isCareerOpen}
+            onClose={() => setIsCareerOpen(false)}
+          />
+        )}
 
-      {/* Recruiter Perks & Inspiration Vault Modal */}
-      <RecruiterPerksModal
-        isOpen={isPerksOpen}
-        onClose={() => setIsPerksOpen(false)}
-      />
+        {isPerksOpen && (
+          <RecruiterPerksModal
+            isOpen={isPerksOpen}
+            onClose={() => setIsPerksOpen(false)}
+          />
+        )}
+      </Suspense>
 
       {/* ⌘K Command Palette */}
-      <CommandPalette
-        isOpen={isPaletteOpen}
-        onClose={() => setIsPaletteOpen(false)}
-        onSelectTab={setActiveTab}
-        onSelectProject={setSelectedProject}
-        onOpenContact={() => setIsContactOpen(true)}
-        onOpenCareer={() => setIsCareerOpen(true)}
-        onOpenPerks={() => setIsPerksOpen(true)}
-      />
+      <Suspense fallback={null}>
+        {isPaletteOpen && (
+          <CommandPalette
+            isOpen={isPaletteOpen}
+            onClose={() => setIsPaletteOpen(false)}
+            onSelectTab={setActiveTab}
+            onSelectProject={setSelectedProject}
+            onOpenContact={() => setIsContactOpen(true)}
+            onOpenCareer={() => setIsCareerOpen(true)}
+            onOpenPerks={() => setIsPerksOpen(true)}
+          />
+        )}
+      </Suspense>
     </div>
     </MotionConfig>
   );
