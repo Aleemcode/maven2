@@ -6,12 +6,12 @@ export const portfolioProjects = [
     image: "/assets/mockup_ecn_1.jpg",
     type: "product",
     tags: ["Product Design", "Commodity Trading Platform", "FinTech"],
-    overview: "Redesigned the user experience for the Exchange Communication Network (ECN), the core system backbone for ComX — Nigeria’s award-winning pioneer privately-owned commodity trading platform. The platform empowers tens of thousands of retail and institutional investors to execute matched trades and profit from agricultural commodity markets.",
+    overview: "ECN is the engine room of ComX — Nigeria's award-winning, privately-owned pioneer commodity exchange. I redesigned the experience that tens of thousands of retail and institutional investors rely on to match trades and profit from agricultural commodity markets.",
     role: "Lead Product Designer & Design Engineer",
     timeline: "6 Months",
-    impact: "Engineered the trading engine interface powering tens of thousands of active investors, scaling daily matched trade execution across agricultural commodities.",
-    challenge: "Legacy trade matching views created high cognitive friction for traders attempting to execute time-sensitive orders across volatile commodity markets.",
-    solution: "Redesigned the Matched Trades dashboard, order books, and settlement workflows with real-time status indicators, high-density data tables, and intuitive filter architecture."
+    impact: "Tens of thousands of investors now execute matched trades on the interface I redesigned — the core screen of Nigeria's first private commodity exchange.",
+    challenge: "The legacy trade-matching views made traders think too hard at exactly the wrong moment — placing time-sensitive orders in fast-moving markets.",
+    solution: "I redesigned the Matched Trades dashboard, the order books, and the settlement flows around real-time status, high-density tables that stay readable, and a filter system traders can drive without hunting for anything."
   },
   {
     id: "afex-1",
@@ -20,12 +20,12 @@ export const portfolioProjects = [
     image: "/assets/mockup_afex.jpg",
     type: "product",
     tags: ["Design Lead", "Commodity Infrastructure", "Pan-African Fintech"],
-    overview: "Served as Design Lead for AFEX's redesigned digital platform and official website (afex.africa). Directed the brand architecture, user experience strategy, and enterprise design system connecting investors, smallholder farmers, and global trade partners across Africa.",
+    overview: "I was Design Lead on AFEX's platform redesign and its public site, afex.africa. I set the brand architecture, the UX strategy, and the enterprise design system that connects investors, smallholder farmers, and global trade partners across the continent.",
     role: "Design Lead",
     timeline: "12 Months",
-    impact: "Directed end-to-end digital experience for Africa's #1 Fastest-Growing Company (Financial Times 2023), scaling commodity trade infrastructure across 5 African markets.",
-    challenge: "AFEX needed to unify complex multi-stakeholder offerings — from smallholder farmer storage financing to institutional commodity trading — into a clear, high-trust digital ecosystem.",
-    solution: "Architected a modular digital design language, responsive content structure, and interactive trade portals communicating AFEX's vision to trade with Africa seamlessly."
+    impact: "I led design for the company the Financial Times ranked Africa's #1 fastest-growing in 2023 — one digital language across five markets, from smallholder farmer to institutional trader.",
+    challenge: "AFEX had to speak to wildly different people at once — a farmer financing storage and an institution trading commodities — without the product feeling like two companies bolted together.",
+    solution: "I designed a modular design language and a responsive content system, plus trade portals that make a complex, multi-stakeholder business feel like one clear place to work."
   },
   {
     id: "fhcs-1",
@@ -34,12 +34,12 @@ export const portfolioProjects = [
     image: "/assets/mockup_fhcs.jpg",
     type: "product",
     tags: ["Product Design", "Cooperative Finance Management", "FinTech"],
-    overview: "Designed an end-to-end finance management platform for cooperative organisations. Built a multi-role ecosystem spanning member directory management, automated loan processing, savings accounts, and general ledger tracking for FIRS Halal Cooperative Society.",
+    overview: "I designed an end-to-end finance platform for cooperative societies — member directories, automated loans, savings accounts, and a general ledger — built for the FIRS Halal Cooperative Society and its thousands of members.",
     role: "Lead Product Designer",
     timeline: "5 Months",
-    impact: "Digitized cooperative financial operations for thousands of members, streamlining loan approvals and automated contribution tracking.",
-    challenge: "Cooperative administrators struggled with fragmented paper records, manual loan approvals, and error-prone monthly ledger reconciliations.",
-    solution: "Architected a unified digital cooperative platform with role-based access control, real-time member savings tracking, automated loan disbursement workflows, and audit-ready financial ledgers."
+    impact: "I moved a cooperative's entire financial operation off paper — thousands of members, faster loan approvals, and contribution tracking that reconciles itself.",
+    challenge: "Administrators were drowning in paper records, manual loan approvals, and monthly ledger reconciliations that were easy to get wrong.",
+    solution: "I designed one platform with role-based access, live savings tracking, automated loan disbursement, and audit-ready ledgers — so month-end stops being a fire drill."
   },
   {
     id: "oriyon-1",
@@ -53,12 +53,12 @@ export const portfolioProjects = [
     ],
     type: "brand",
     tags: ["Brand Strategy", "Visual Identity", "Livestock Tech", "Brand Architecture"],
-    overview: "Oriyon is transforming the livestock industry through sustainable practices, innovative solutions, and inclusive economic empowerment. By bridging traditional farming with modern entrepreneurship, we equip individuals with the tools and knowledge to succeed in today’s dynamic agricultural environment. As Brand Lead, I designed the foundational brand identity guidelines to ensure clarity, consistency, and market trust across every physical and digital interaction.",
+    overview: "Oriyon is rethinking the livestock industry — bridging traditional farming with modern entrepreneurship to help people build real businesses. As Brand Lead, I built the identity system and guidelines that keep it clear and consistent across every physical and digital touchpoint.",
     role: "Brand Director & Design Lead",
     timeline: "3 Months",
-    impact: "Engineered a high-precision, purpose-driven brand ecosystem building market credibility and investor trust across pan-African agricultural sectors.",
-    challenge: "Establishing a unified brand foundation that communicates modern technology, transparency, and empowerment while remaining authentic to agricultural communities.",
-    solution: "Architected a distinctive brand system anchored by a teal-and-charcoal identity mark representing African livestock innovation, supported by comprehensive brand guidelines, print collateral, apparel systems, and digital assets."
+    impact: "I gave a young agri-tech venture a brand that reads as credible to farmers and investors alike — precise, purposeful, and built to scale across African markets.",
+    challenge: "Oriyon needed to look modern and trustworthy without losing the farming communities it exists to serve.",
+    solution: "I anchored it in a teal-and-charcoal identity mark for African livestock innovation, then extended it into full guidelines, print collateral, apparel, and digital assets."
   },
   {
     id: "brilliantroots-1",
@@ -68,12 +68,12 @@ export const portfolioProjects = [
     modalImage: "/assets/mockup_brilliantroots_collage.png",
     type: "brand",
     tags: ["Brand Strategy", "Visual Identity", "Educational Publishing", "Digital Tools"],
-    overview: "Directed the complete visual identity architecture, brand strategy, and multi-channel design execution for brilliantroots™️ — an educational publishing studio and digital platform dedicated to authentic Islamic learning. Architected a cohesive visual system spanning custom brand guidelines, print book templates, physical apparel merchandise, keychains, and mobile app user interfaces.",
+    overview: "brilliantroots™️ is an educational publishing studio and platform for authentic Islamic learning. I directed the full identity, brand strategy, and multi-channel execution — from custom guidelines and print book templates to apparel, keychains, and the mobile app UI.",
     role: "Brand Director",
     timeline: "4 Months",
-    impact: "Engineered a complete, multi-channel brand system connecting authentic Islamic education with modern, world-class visual design across physical and digital media.",
-    challenge: "Creating a unified brand ecosystem that honors traditional scholarship while delivering a fresh, accessible visual language capable of scaling across publishing, physical merchandise, and digital learning tools.",
-    solution: "Architected a vibrant geometric logomark symbolizing organic rooted growth, paired with a flexible color system, bespoke typography hierarchy, and collateral templates spanning print books, tote apparel, keychains, and mobile app interfaces."
+    impact: "I built one brand system that carries authentic Islamic education across print, merchandise, and digital — traditional scholarship in a fresh, world-class visual language.",
+    challenge: "The brand had to honour traditional scholarship while feeling genuinely fresh and accessible — and hold up across books, physical products, and a learning app.",
+    solution: "I designed a geometric logomark for organic, rooted growth, then paired it with a flexible colour system, a clear type hierarchy, and templates spanning books, tote apparel, keychains, and app screens."
   },
   {
     id: "comfortdesk-1",
@@ -88,12 +88,12 @@ export const portfolioProjects = [
     ],
     type: "brand",
     tags: ["Brand Strategy", "Visual Identity", "Logistics & Culinary", "Brand Guidelines"],
-    overview: "ComfortDesk specializes in the rapid, temperature-controlled delivery of hot meals and delicate pastries. From the kitchen to your hand — perfection guaranteed. Curated for your comfort. As Brand Lead, I designed the complete brand architecture, logomark concept, color token palette, typography rules, and physical dispatch apparel system.",
+    overview: "ComfortDesk delivers hot meals and delicate pastries fast and temperature-controlled — kitchen to hand, nothing lost on the way. As Brand Lead, I designed the whole identity: the logomark, colour tokens, type rules, and the dispatch apparel system riders actually wear.",
     role: "Brand Director & Design Lead",
     timeline: "2 Months",
-    impact: "Architected a high-trust, premium delivery brand identity that merges logistics speed with culinary care, establishing instant recognition across urban corporate desks.",
-    challenge: "Merging the speed of last-mile logistics routes with the delicate care required for hot meals and pastries into a unified, high-trust visual mark.",
-    solution: "Designed an elegant 'C' arc logomark symbolizing movement and protection, cradling a minimal plate icon. Paired dark blue (#00008B) with vibrant lemon (#FEFA02) for high-visibility rider gear, dispatch boxes, and helmets."
+    impact: "I built a delivery brand that signals speed and care at once — instantly recognisable on a rider's jacket or a corporate desk.",
+    challenge: "The mark had to hold two opposite ideas — last-mile speed and the delicate care a hot meal needs — in one confident symbol.",
+    solution: "I designed a 'C' arc that reads as movement and protection cradling a minimal plate, then paired deep blue (#00008B) with a high-visibility lemon (#FEFA02) for rider gear, dispatch boxes, and helmets."
   },
   {
     id: "baytul-asmaa-1",
@@ -103,12 +103,12 @@ export const portfolioProjects = [
     liveUrl: "https://baytul-asmaa.com/",
     type: "ai-exp",
     tags: ["Generative AI", "LLM Wisdom Engine", "Web Application"],
-    overview: "Baytul-Asmaa (baytul-asmaa.com) is an AI-powered name and wisdom discovery engine. Built to translate profound linguistic meanings into actionable personal insights, combining deep semantic AI search with a modern glassmorphic interface.",
+    overview: "Baytul-Asmaa (baytul-asmaa.com) is an AI name-and-wisdom engine I built to turn deep linguistic meaning into something personal and useful — pairing semantic AI search with a clean, glassmorphic interface.",
     role: "Creator & Lead Design Engineer",
     timeline: "2024 — Live",
-    impact: "Delivers real-time generative semantic analysis for thousands of name queries globally with sub-second latency.",
-    challenge: "Presenting deep linguistic and spiritual wisdom with modern generative AI without losing authenticity or visual elegance.",
-    solution: "Designed a minimal, glassmorphic UI integrated with generative AI text models, offering instant semantic discovery and interactive wisdom cards."
+    impact: "It answers thousands of name queries worldwide with real-time semantic analysis and sub-second responses.",
+    challenge: "I wanted to present genuine linguistic and spiritual depth through generative AI without it feeling gimmicky or losing its elegance.",
+    solution: "I designed a minimal glassmorphic UI on top of generative text models, so discovery feels instant and every wisdom card feels considered, not auto-generated."
   },
   {
     id: "amfaj-travels-1",
@@ -118,12 +118,12 @@ export const portfolioProjects = [
     liveUrl: "https://www.amfajtravels.com/",
     type: "ai-exp",
     tags: ["Intelligent Search", "Travel Tech", "Pilgrimage Logistics"],
-    overview: "Amfaj Travels (amfajtravels.com) is an end-to-end intelligent booking platform for flights, hotels, and specialized Umrah/Hajj packages. Streamlining complex travel itineraries into a high-conversion, luxury digital booking experience.",
+    overview: "Amfaj Travels (amfajtravels.com) is an end-to-end booking platform for flights, hotels, and specialised Umrah and Hajj packages. I turned genuinely complex itineraries into a booking experience that feels calm and high-end.",
     role: "Lead Product Designer & Frontend Engineer",
     timeline: "2024 — Live",
-    impact: "Simplified multi-leg pilgrimage booking workflows, driving higher direct conversions and user trust.",
-    challenge: "Structuring intricate multi-city flight and group pilgrimage packages into a clear, stress-free booking UI.",
-    solution: "Architected a high-contrast luxury UI with deep emerald accents, instant flight search widgets, and transparent package comparison cards."
+    impact: "I made multi-leg pilgrimage booking simple enough to complete with confidence — which is exactly what drives direct conversions.",
+    challenge: "Multi-city flights and group pilgrimage packages are intricate; the booking flow had to feel effortless anyway.",
+    solution: "I built a high-contrast, deep-emerald UI with instant flight search and package comparison cards that lay the trade-offs out plainly."
   },
   {
     id: "smart-school-1",
@@ -133,12 +133,12 @@ export const portfolioProjects = [
     statusNotice: "Under Active Development (Staging Preview Available Upon Request)",
     type: "ai-exp",
     tags: ["EdTech Architecture", "Physical Setup Digitalization", "Uncommon UI Design"],
-    overview: "Smart School SMS digitalizes the physical school campus into a seamless, intelligent operating platform. Breaking away from generic SaaS dashboard tropes, it features an uncommon architectural UI modeled directly after physical classroom structures, digital bell systems, and student lifecycle matrices.",
+    overview: "Smart School turns a physical campus into an intelligent operating platform. I threw out the generic SaaS-dashboard playbook and modelled the interface on the real thing — classrooms, the bell schedule, and student lifecycle grids.",
     role: "System Architect & Product Designer",
     timeline: "Active Staging Build (2024)",
-    impact: "Digitalizes daily physical school routines, attendance tracking, and grading workflows into an intuitive 3D campus operating view.",
-    challenge: "Most school management software feels like dry, generic accounting SaaS that disconnects teachers and administrators from physical campus reality.",
-    solution: "Crafted an uncommon physical-first architectural UI featuring 3D campus room mapping, automated digital bell controls, and real-time attendance matrix grids."
+    impact: "It maps the daily rhythm of a real school — attendance, grading, the bell — into a campus you actually operate, not another accounting dashboard.",
+    challenge: "Most school software feels like dry accounting SaaS that pulls teachers and admins away from the physical reality of a campus.",
+    solution: "I designed a physical-first interface: 3D room mapping, automated digital bell control, and a live attendance matrix."
   },
   {
     id: "sherlock-ai-1",
@@ -147,12 +147,12 @@ export const portfolioProjects = [
     image: "/assets/mockup_sherlock.jpg",
     type: "product",
     tags: ["Conversational BI", "LLM Assistant", "Product Design"],
-    overview: "Conversational BI for commodity traders. Natural language → live trade data + market insight.",
+    overview: "Sherlock is conversational BI for commodity traders — ask in plain language, get live trade data and market insight back. I designed the AI data assistant that sits on top of AFEX's markets.",
     role: "Lead Product Designer & Design Engineer",
     timeline: "3 Months",
-    impact: "Empowered commodity analysts and traders to query complex multi-market ledgers via conversational natural language interface.",
-    challenge: "Traders needed instant access to multi-year agricultural commodity volume metrics without manual SQL querying.",
-    solution: "Designed a conversational AI data assistant with natural language prompt suggestions, interactive chart exports, and real-time trade threshold alerts."
+    impact: "I let analysts and traders query complex, multi-market ledgers by just asking — no SQL, no waiting on a report.",
+    challenge: "Traders needed instant answers from years of multi-market commodity data without writing a single query.",
+    solution: "I designed a conversational assistant with smart prompt suggestions, interactive chart exports, and real-time trade-threshold alerts."
   }
 ];
 

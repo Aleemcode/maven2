@@ -38,10 +38,10 @@ export default function HeaderHero({ activeColor }) {
     mouseY.set(0);
   };
 
-  const MARQUEE_ITEM = "I'm Aleem Akinyoola a.k.a Design Maven  —  I'm Aleem Akinyoola a.k.a Design Maven  —  ";
+  const MARQUEE_ITEM = "Aleem Akinyoola  —  I design the experience, I think in front-end  —  Aleem Akinyoola  —  I design the experience, I think in front-end  —  ";
 
   return (
-    <div 
+    <div
       ref={containerRef}
       className="top-shader-banner"
       onMouseMove={handleMouseMove}
@@ -55,6 +55,7 @@ export default function HeaderHero({ activeColor }) {
 
       {/* Infinite Horizontal Ticker Wrapper with Mouse Spring Parallax */}
       <motion.div
+        aria-hidden="true"
         style={{
           position: 'absolute',
           inset: 0,

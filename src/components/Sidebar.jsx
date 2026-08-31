@@ -129,7 +129,7 @@ export default function Sidebar({ onOpenContact, onOpenCareer, onOpenPerks }) {
 
           {/* Bio Headline */}
           <p className="card-bio">
-            5+ Years Crafting Products &amp; Brands That Hit Different
+            Five years designing the products behind Africa's commodity markets — with the front-end command to bring them to life.
           </p>
 
           {/* Primary CTA Button */}
@@ -174,6 +174,16 @@ export default function Sidebar({ onOpenContact, onOpenCareer, onOpenPerks }) {
             </button>
           </div>
         </div>
+      </div>
+
+      {/* Mobile-only scroll cue (progressive disclosure that the page scrolls) */}
+      <div className="scroll-cue" aria-hidden="true">
+        <span className="scroll-cue-label">Scroll</span>
+        <span className="scroll-cue-arrow">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M12 5v14M19 12l-7 7-7-7" />
+          </svg>
+        </span>
       </div>
     </aside>
   );

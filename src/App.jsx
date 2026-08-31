@@ -7,6 +7,7 @@ import TabBar from './components/TabBar';
 import ProjectCard from './components/ProjectCard';
 import PixelMatrixPattern from './components/PixelMatrixPattern';
 import StackedExecutiveText from './components/StackedExecutiveText';
+import MobileNavBar from './components/MobileNavBar';
 import { portfolioProjects } from './data/portfolioData';
 
 // Overlays are never needed on first paint — split them out of the
@@ -137,6 +138,9 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
     <div className={`portfolio-viewport-wrapper all-lines-primary${introPlaying ? ' intro-play' : ''}`}>
+      {/* Keyboard skip link — first focusable element */}
+      <a className="skip-link" href="#main-content">Skip to content</a>
+
       {/* Native Dynamic Vector Pattern Canvas */}
       <PixelMatrixPattern variant={vectorVariant} />
 
@@ -158,7 +162,7 @@ export default function App() {
         <div className="vertical-divider-right" />
         <div className="vertical-divider-outer-right" />
 
-        <main className="portfolio-grid canvas-texture-paper">
+        <main className={`portfolio-grid canvas-texture-paper${activeTab === 'product' ? ' is-home' : ''}`}>
           {/* Left Column — Lanyard Badge Personal Card */}
           <Sidebar 
             onOpenContact={() => setIsContactOpen(true)} 
@@ -167,24 +171,16 @@ export default function App() {
           />
 
           {/* Right Column — Main Content Stream */}
-          <section className="main-content-column">
+          <section className="main-content-column" id="main-content" tabIndex={-1}>
             {/* Fixed Sticky Header Group (Top Shader Banner + 3 Navigation Tabs) */}
             <div className="right-header-sticky-group">
               <HeaderHero activeColor={activeColor} />
               <TabBar
                 activeTab={activeTab}
                 onTabChange={setActiveTab}
+                onOpenPalette={() => setIsPaletteOpen(true)}
               />
             </div>
-
-            <button
-              type="button"
-              className="palette-hint-chip"
-              onClick={() => setIsPaletteOpen(true)}
-            >
-              <span>⌘K</span>
-              <span>Jump to anything</span>
-            </button>
 
             {/* Stacked Executive Text Flow */}
             <StackedExecutiveText activeTab={activeTab} />
@@ -244,6 +240,13 @@ export default function App() {
           />
         )}
       </Suspense>
+
+      {/* Native fixed bottom navigation — mobile only */}
+      <MobileNavBar
+        activeTab={activeTab}
+        onTabChange={setActiveTab}
+        onOpenPalette={() => setIsPaletteOpen(true)}
+      />
 
       {/* ⌘K Command Palette */}
       <Suspense fallback={null}>

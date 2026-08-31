@@ -445,12 +445,14 @@ body.has-viewport-texture {
 }
 
 .social-icon-outline {
-  color: #71717A;
+  color: #57575E;
   transition: all 0.2s ease;
   display: flex;
   align-items: center;
   justify-content: center;
   text-decoration: none;
+  min-width: 34px;
+  min-height: 34px;
 }
 
 .social-icon-outline:hover {
@@ -494,7 +496,7 @@ body.has-viewport-texture {
 }
 
 .availability-time {
-  color: #71717A;
+  color: #57575E;
   font-variant-numeric: tabular-nums;
 }
 
@@ -786,7 +788,7 @@ body.has-viewport-texture {
 .taste-panel-subtitle {
   font-family: 'Geist Mono', monospace, sans-serif;
   font-size: 12px;
-  color: #71717A;
+  color: #57575E;
 }
 
 .taste-panel-body {
@@ -900,7 +902,7 @@ body.has-viewport-texture {
 .pattern-card-desc {
   font-family: 'Geist Mono', monospace, sans-serif;
   font-size: 11px;
-  color: #71717A;
+  color: #57575E;
   display: block;
   margin-top: 3px;
 }
@@ -935,7 +937,9 @@ body.has-viewport-texture {
   font-size: 15px;
   color: var(--color-white);
   position: relative;
-  transition: all 0.25s ease;
+  /* Scoped transition — never animate height/clip-path, which made the
+     chamfer "morph" awkwardly when switching tabs. */
+  transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
   padding: 0 22px;
   white-space: nowrap;
 }
@@ -976,11 +980,65 @@ body.has-viewport-texture {
   height: 29px;
   clip-path: none;
   z-index: 3;
-  opacity: 0.9;
+  opacity: 1;
 }
 
+/* Clean, stable hover — a subtle lift instead of the old scramble-glyph effect */
 .tab-item.inactive:hover {
-  opacity: 1.0;
+  background-color: #26262c;
+  color: #ffffff;
+}
+
+/* Tabs group sits on the left of the row; jump control on the right */
+.tab-badges-group {
+  display: flex;
+  align-items: flex-start;
+  z-index: 5;
+}
+
+/* Right-docked "Jump to anything" search control — a real home in the nav row */
+.tab-jump-btn {
+  position: relative;
+  z-index: 5;
+  align-self: flex-start;
+  height: 29px;
+  margin-right: 2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 12px;
+  background: var(--color-white);
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  cursor: pointer;
+  font-family: var(--font-primary);
+  color: #52525B;
+  white-space: nowrap;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.tab-jump-btn:hover {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+  background: var(--radix-badge-subtle, #F1F5F9);
+}
+
+.tab-jump-icon { flex-shrink: 0; }
+
+.tab-jump-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.tab-jump-kbd {
+  font-family: var(--font-primary);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 2px 6px;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  color: #57575E;
 }
 
 /* 0.5-Second Recruiter Persona Impression Hero Banner */
@@ -1385,7 +1443,7 @@ body.has-viewport-texture {
 
 .tagline-sub {
   font-weight: 500;
-  color: #71717A;
+  color: #57575E;
   display: inline;
 }
 
@@ -1404,7 +1462,7 @@ body.has-viewport-texture {
   border-radius: 12px;
   border: 1px solid rgba(0, 0, 0, 0.12);
   background: transparent;
-  color: #71717A;
+  color: #57575E;
   cursor: pointer;
   transition: all 0.2s ease;
 }
@@ -1468,7 +1526,7 @@ body.has-viewport-texture {
   border-radius: 22px;
   border: none;
   background: transparent;
-  color: #A1A1AA;
+  color: #6B6B73;
   cursor: pointer;
   transition: all 0.25s ease;
 }
@@ -1514,7 +1572,7 @@ body.has-viewport-texture {
 .editorial-role-tag {
   font-size: 12px;
   font-weight: 400;
-  color: #71717A;
+  color: #57575E;
 }
 
 .project-card-image-wrapper {
@@ -1870,7 +1928,7 @@ body.has-viewport-texture {
   border-top: 1px dashed rgba(0, 0, 0, 0.15);
   font-family: var(--font-primary);
   font-size: 12px;
-  color: #71717A;
+  color: #57575E;
 }
 
 .contact-direct-note a {
@@ -1962,20 +2020,37 @@ body.has-viewport-texture {
   .vertical-divider-outer-right { right: 4px; }
 
   .marquee-stroke-text {
-    font-size: 40px;
+    font-size: 30px;
+    -webkit-text-stroke-width: 1px;
   }
 
   .top-shader-banner {
-    height: 96px;
+    height: 104px;
+  }
+
+  .stacked-executive-container {
+    margin-top: 18px;
   }
 
   .stacked-tagline-paragraph {
-    font-size: 19px;
+    font-size: 17px;
+    line-height: 1.4;
   }
 
   .card-bio {
-    font-size: 22px;
+    font-size: 20px;
+    line-height: 1.25;
   }
+
+  /* >=44px touch targets for the social row on touch devices */
+  .social-icons-row { gap: 8px; }
+  .social-icon-outline {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* First case-study card clears the sticky tab bar cleanly */
+  .project-cards-stack { margin-top: 8px; }
 
   .cta-button-dashed {
     height: 54px;
@@ -2068,7 +2143,7 @@ body.has-viewport-texture {
   gap: 10px;
   padding: 16px 18px;
   border-bottom: 1px dashed rgba(0, 0, 0, 0.18);
-  color: #71717A;
+  color: #57575E;
 }
 
 .palette-input {
@@ -2081,7 +2156,7 @@ body.has-viewport-texture {
   color: var(--color-near-black);
 }
 
-.palette-input::placeholder { color: #A1A1AA; }
+.palette-input::placeholder { color: #6B6B73; }
 
 .palette-kbd {
   font-family: var(--font-primary);
@@ -2089,7 +2164,7 @@ body.has-viewport-texture {
   letter-spacing: 0.1em;
   padding: 3px 6px;
   border: 1px solid rgba(0, 0, 0, 0.2);
-  color: #71717A;
+  color: #57575E;
 }
 
 .palette-results {
@@ -2103,7 +2178,7 @@ body.has-viewport-texture {
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #A1A1AA;
+  color: #6B6B73;
   padding: 12px 18px 6px;
 }
 
@@ -2140,14 +2215,14 @@ body.has-viewport-texture {
   font-size: 10px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #A1A1AA;
+  color: #6B6B73;
   flex-shrink: 0;
 }
 
 .palette-empty {
   font-family: var(--font-primary);
   font-size: 13px;
-  color: #71717A;
+  color: #57575E;
   padding: 24px 18px;
   text-align: center;
 }
@@ -2161,7 +2236,7 @@ body.has-viewport-texture {
   font-size: 10px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #A1A1AA;
+  color: #6B6B73;
 }
 
 /* Discoverability chip near the tab bar */
@@ -2178,7 +2253,7 @@ body.has-viewport-texture {
   font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #71717A;
+  color: #57575E;
   transition: all 0.2s ease;
 }
 
@@ -2190,7 +2265,8 @@ body.has-viewport-texture {
 @media (max-width: 640px) {
   .palette-overlay { padding: 8vh 12px 12px; }
   .palette-box { max-height: 78vh; }
-  .palette-hint-chip { display: none; }
+  /* No physical ⌘K on touch — keep the button tappable, drop the shortcut hint */
+  .tab-jump-kbd { display: none; }
 }
 
 /* ========================================
@@ -2252,6 +2328,34 @@ body.has-viewport-texture {
 :focus-visible {
   outline: 2px solid var(--color-primary, #2A29FF);
   outline-offset: 2px;
+}
+
+/* Keyboard skip link — hidden until focused */
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -64px;
+  z-index: 3000;
+  background: var(--color-near-black);
+  color: #ffffff;
+  padding: 10px 16px;
+  font-family: var(--font-primary);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  border: 2px solid var(--color-primary);
+  transition: top 0.18s ease;
+}
+
+.skip-link:focus {
+  top: 12px;
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skip-link { transition: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2397,7 +2501,7 @@ body.has-viewport-texture {
   font-family: 'Geist Mono', monospace, sans-serif;
   font-size: 12px;
   font-weight: 600;
-  color: #71717A;
+  color: #57575E;
 }
 
 .timeline-cards-stack {
@@ -2448,7 +2552,7 @@ body.has-viewport-texture {
 
 .role-company {
   font-size: 13px;
-  color: #71717A;
+  color: #57575E;
   display: block;
 }
 
@@ -2500,7 +2604,7 @@ body.has-viewport-texture {
 
 .perks-modal-sub {
   font-size: 13.5px;
-  color: #71717A;
+  color: #57575E;
   margin: 0;
 }
 
@@ -2552,7 +2656,7 @@ body.has-viewport-texture {
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.5px;
-  color: #71717A;
+  color: #57575E;
 }
 
 .perk-title {
@@ -2598,4 +2702,253 @@ body.has-viewport-texture {
 .perk-claim-btn:hover .btn-corner-bracket {
   opacity: 1;
   transform: translate(0, 0);
+}
+
+/* ========================================
+   MOBILE APP EXPERIENCE (<=640px)
+   Native fixed bottom tab bar + first-screen hero.
+   Shader banner, marquee and desktop tabs are stripped on phones.
+   ======================================== */
+.mobile-nav-bar { display: none; }
+
+.mnav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 62px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  color: #57575E;
+  font-family: var(--font-primary);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mnav-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.mnav-indicator {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: var(--color-primary);
+  transition: width 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mnav-item.active { color: var(--color-primary); }
+.mnav-item.active .mnav-indicator { width: 30px; }
+
+.mnav-divider {
+  width: 1px;
+  align-self: center;
+  height: 26px;
+  background: rgba(0, 0, 0, 0.14);
+}
+
+.mnav-search { flex: 0 0 76px; }
+.mnav-search svg { display: block; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mnav-indicator { transition: none; }
+}
+
+@media (max-width: 640px) {
+  /* Strip shader banner, marquee and desktop tabs on phones */
+  .right-header-sticky-group { display: none !important; }
+
+  /* Simplify: hide the palette FAB on phones (search lives in the bottom bar) */
+  .taste-fab-button { display: none; }
+
+  /* Hero = first screen: the ID badge fills the initial viewport */
+  .sidebar-sticky-wrapper {
+    min-height: 90dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin: 0 auto 8px;
+  }
+
+  .stacked-executive-container { margin-top: 4px; }
+
+  /* Room for the fixed bottom bar so the last card is never covered */
+  .portfolio-grid {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom));
+  }
+
+  /* Show the native bottom navigation */
+  .mobile-nav-bar {
+    display: flex;
+    align-items: stretch;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 250;
+    height: calc(62px + env(safe-area-inset-bottom));
+    padding-bottom: env(safe-area-inset-bottom);
+    background: rgba(251, 251, 249, 0.9);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1.5px solid var(--color-near-black);
+  }
+}
+
+/* ========================================
+   CAREER MODAL — BLUEPRINT REDESIGN (#4)
+   Authentic monogram system replaces faked brand logos.
+   ======================================== */
+.modal-category-badge {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-family: 'Geist Mono', monospace; font-size: 10px; font-weight: 700;
+  letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-primary);
+  border: 1px solid var(--radix-border-subtle, #CBD5E1); padding: 4px 9px; margin-bottom: 12px;
+}
+
+.career-modal-header { flex-direction: column; gap: 16px; align-items: stretch; }
+.cj-header-top { display: flex; align-items: flex-start; justify-content: space-between; }
+
+.cj-tabs { display: flex; gap: 4px; margin-top: 16px; border-bottom: 1.5px solid rgba(0,0,0,0.1); }
+.cj-tab {
+  position: relative; display: inline-flex; align-items: center; gap: 7px;
+  padding: 9px 14px 11px; background: none; border: none; cursor: pointer;
+  font-family: var(--font-primary); font-size: 13px; font-weight: 600; color: #57575E;
+  border-bottom: 2px solid transparent; margin-bottom: -1.5px; transition: color .18s ease;
+}
+.cj-tab:hover { color: var(--color-near-black); }
+.cj-tab.active { color: var(--color-primary); border-bottom-color: var(--color-primary); }
+.cj-tab-count {
+  font-family: 'Geist Mono', monospace; font-size: 10px; font-weight: 700;
+  background: rgba(0,0,0,0.05); color: #57575E; padding: 1px 6px;
+}
+.cj-tab.active .cj-tab-count { background: var(--color-primary-subtle, rgba(42,41,255,0.08)); color: var(--color-primary); }
+
+/* Blueprint monogram */
+.cj-monogram {
+  position: relative; flex-shrink: 0; background: #fff;
+  border: 1.5px solid var(--color-near-black);
+  display: flex; align-items: center; justify-content: center;
+}
+.cj-mono-text {
+  font-family: 'Geist Mono', monospace; font-size: 13px; font-weight: 700;
+  color: var(--color-near-black); letter-spacing: 0.02em;
+}
+.cj-mono-br { position: absolute; width: 5px; height: 5px; border: 1.5px solid var(--color-primary); }
+.cj-mono-br.tl { top: -1.5px; left: -1.5px; border-right: 0; border-bottom: 0; }
+.cj-mono-br.tr { top: -1.5px; right: -1.5px; border-left: 0; border-bottom: 0; }
+.cj-mono-br.bl { bottom: -1.5px; left: -1.5px; border-right: 0; border-top: 0; }
+.cj-mono-br.br { bottom: -1.5px; right: -1.5px; border-left: 0; border-top: 0; }
+
+.role-head-text { display: flex; flex-direction: column; }
+.cj-skill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.cj-skill-chip {
+  font-family: 'Geist Mono', monospace; font-size: 11px; color: #52525B; font-weight: 500;
+  background: transparent; border: 1px dashed rgba(0,0,0,0.2); padding: 2px 8px;
+}
+
+/* Education + certification records */
+.cj-list { display: flex; flex-direction: column; gap: 12px; }
+.cj-record {
+  display: flex; align-items: flex-start; gap: 14px;
+  background: var(--radix-bg-subtle, #FCFCFA); border: 1px solid rgba(0,0,0,0.1); padding: 16px 18px;
+}
+.cj-record-edu { border-left: 3px solid var(--color-primary); }
+.cj-record-body { flex: 1; min-width: 0; }
+.cj-record-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 4px; }
+.cj-record-title { font-family: var(--font-primary); font-size: 16px; font-weight: 700; margin: 0; color: var(--color-near-black); }
+.cj-record-title-sm { font-size: 14px; margin-bottom: 4px; }
+.cj-record-period { font-family: 'Geist Mono', monospace; font-size: 11px; font-weight: 600; color: #57575E; white-space: nowrap; }
+.cj-record-degree { font-size: 14px; font-weight: 600; color: var(--color-primary); margin-bottom: 6px; }
+.cj-record-issuer { font-size: 13px; color: #57575E; font-weight: 600; }
+.cj-record-credential { font-family: 'Geist Mono', monospace; font-size: 11px; color: #6B6B73; margin-top: 4px; }
+.cj-dot { margin: 0 6px; }
+.cj-record-meta { font-size: 12.5px; color: #52525B; margin-top: 5px; }
+
+.cj-footer { display: flex; justify-content: flex-end; align-items: center; padding: 16px 24px; background: var(--radix-bg-subtle, #FAFAFA); border-top: 1px solid rgba(0,0,0,0.09); }
+.cj-download-btn {
+  height: 42px; padding: 0 18px; display: inline-flex; align-items: center; gap: 8px;
+  font-family: 'Geist Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.04em;
+  background: var(--color-near-black); color: #fff; border: none; cursor: pointer; transition: background .2s ease;
+}
+.cj-download-btn:hover { background: var(--color-primary); }
+.cj-close { align-self: flex-start; margin-bottom: 0; display: flex; align-items: center; justify-content: center; }
+
+/* Re-theme the freelance track to the blueprint palette (was off-brand green) */
+.freelance-hatched-track {
+  background: repeating-linear-gradient(45deg,
+    var(--color-primary-subtle, rgba(42,41,255,0.05)),
+    var(--color-primary-subtle, rgba(42,41,255,0.05)) 9px,
+    var(--color-primary-alpha, rgba(42,41,255,0.30)) 9px,
+    var(--color-primary-alpha, rgba(42,41,255,0.30)) 18px);
+  border: 1px solid var(--color-primary-alpha, rgba(42,41,255,0.30));
+}
+.hatched-track-label { color: var(--color-primary); }
+.year-grid-line { flex: 1; height: 1px; background: rgba(0,0,0,0.06); margin-left: 8px; }
+
+/* ========================================
+   #2 — HERO SCROLL CUE (progressive disclosure)
+   ======================================== */
+.scroll-cue { display: none; }
+.scroll-cue-label { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; }
+.scroll-cue-arrow { display: inline-flex; animation: scroll-bounce 1.6s ease-in-out infinite; }
+@keyframes scroll-bounce { 0%,100% { transform: translateY(0); opacity: .45; } 50% { transform: translateY(4px); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .scroll-cue-arrow { animation: none; } }
+
+/* ========================================
+   MOBILE POLISH (<=640px) — modals, badge-on-home, one-screen hero
+   ======================================== */
+@media (max-width: 640px) {
+  /* #1a: badge shows only on the Product (home) tab */
+  .portfolio-grid:not(.is-home) .sidebar-sticky-wrapper { display: none; }
+
+  /* #2: one clean screen for the hero + scroll cue pinned to the bottom */
+  .is-home .sidebar-sticky-wrapper {
+    position: relative;
+    min-height: 100dvh;
+    justify-content: flex-start;
+    padding-top: 6px;
+    margin-bottom: 0;
+  }
+  .photo-avatar { width: 158px; height: 174px; }
+  .photo-wrapper { margin-bottom: 14px; }
+  .social-icons-row { margin-bottom: 12px; }
+  .availability-row { margin-bottom: 12px; padding: 6px 12px; }
+  .card-bio { font-size: 16px; margin-bottom: 14px; }
+  .cta-button-dashed { height: 46px; }
+  .is-home .scroll-cue {
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    margin: 16px auto 2px;
+    color: #57575E; font-family: 'Geist Mono', monospace;
+  }
+
+  /* Career modal reflow */
+  .career-modal-header { padding: 16px 16px 0; }
+  .career-modal-body { padding: 16px; padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
+  .timeline-grid-wrapper { grid-template-columns: 1fr; min-height: auto; gap: 12px; }
+  .freelance-hatched-track, .timeline-year-axis { display: none; }
+  .cj-tabs { overflow-x: auto; scrollbar-width: none; }
+  .cj-tabs::-webkit-scrollbar { display: none; }
+  .cj-tab { white-space: nowrap; padding-left: 10px; padding-right: 10px; }
+  .cj-footer { padding: 14px 16px calc(14px + env(safe-area-inset-bottom)); }
+  .cj-record-top { flex-direction: column; gap: 2px; }
+  .role-period { font-size: 11px; }
+
+  /* Perks + contact modals */
+  .perks-grid { grid-template-columns: 1fr; }
+  .perks-modal-header { padding: 16px; }
+  .perks-modal-body { padding: 16px; padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
+  .contact-modal-box { justify-content: flex-start; padding: 24px 18px calc(28px + env(safe-area-inset-bottom)); }
+
+  /* Bigger close targets */
+  .drawer-close-btn, .cj-close { min-width: 44px; min-height: 44px; }
 }
